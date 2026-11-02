@@ -2,7 +2,9 @@
   "Nodes": [
     {
       "Name": "CPULittleClusterMaxFreq",
-      "Path": "/sys/devices/system/cpu/cpufreq/policy0/scaling_max_freq",
+      "Paths": [
+        "/sys/devices/system/cpu/cpufreq/policy0/scaling_max_freq"
+      ],
       "Values": [
         "2000000",
         "1800000",
@@ -14,19 +16,23 @@
     },
     {
       "Name": "CPULittleClusterMinFreq",
-      "Path": "/sys/devices/system/cpu/cpufreq/policy0/scaling_min_freq",
+      "Paths": [
+        "/sys/devices/system/cpu/cpufreq/policy0/scaling_min_freq"
+      ],
       "Values": [
         "1500000",
         "1200000",
         "950000",
         "650000"
       ],
-      "DefaultIndex": 0,
+      "DefaultIndex": 3,
       "ResetOnInit": true
     },
     {
       "Name": "CPUBigClusterMaxFreq",
-      "Path": "/sys/devices/system/cpu/cpufreq/policy6/scaling_max_freq",
+      "Paths": [
+        "/sys/devices/system/cpu/cpufreq/policy6/scaling_max_freq"
+      ],
       "Values": [
         "2200000",
         "2000000",
@@ -38,92 +44,108 @@
     },
     {
       "Name": "CPUBigClusterMinFreq",
-      "Path": "/sys/devices/system/cpu/cpufreq/policy6/scaling_min_freq",
+      "Paths": [
+        "/sys/devices/system/cpu/cpufreq/policy6/scaling_min_freq"
+      ],
       "Values": [
         "1400000",
         "1200000",
         "1000000",
         "700000"
       ],
-      "DefaultIndex": 0,
+      "DefaultIndex": 3,
       "ResetOnInit": true
     },
     {
       "Name": "Policy0UpRate",
-      "Path": "/sys/devices/system/cpu/cpufreq/policy0/sugov_ext/up_rate_limit_us",
-      "Values": [
-        "1000",
-        "500",
-        "0"
+      "Paths": [
+        "/sys/devices/system/cpu/cpufreq/policy0/sugov_ext/up_rate_limit_us"
       ],
-      "DefaultIndex": 0,
+      "Values": [
+        "0",
+        "500",
+        "1000"
+      ],
+      "DefaultIndex": 2,
       "ResetOnInit": true
     },
     {
       "Name": "Policy0DownRate",
-      "Path": "/sys/devices/system/cpu/cpufreq/policy0/sugov_ext/down_rate_limit_us",
+      "Paths": [
+        "/sys/devices/system/cpu/cpufreq/policy0/sugov_ext/down_rate_limit_us"
+      ],
       "Values": [
-        "5000",
-        "20000",
         "60000",
+        "20000",
+        "5000",
         "0"
       ],
-      "DefaultIndex": 0,
+      "DefaultIndex": 2,
       "ResetOnInit": true
     },
     {
       "Name": "Policy6UpRate",
-      "Path": "/sys/devices/system/cpu/cpufreq/policy6/sugov_ext/up_rate_limit_us",
-      "Values": [
-        "1000",
-        "500",
-        "0"
+      "Paths": [
+        "/sys/devices/system/cpu/cpufreq/policy6/sugov_ext/up_rate_limit_us"
       ],
-      "DefaultIndex": 0,
+      "Values": [
+        "0",
+        "500",
+        "1000"
+      ],
+      "DefaultIndex": 2,
       "ResetOnInit": true
     },
     {
       "Name": "Policy6DownRate",
-      "Path": "/sys/devices/system/cpu/cpufreq/policy6/sugov_ext/down_rate_limit_us",
+      "Paths": [
+        "/sys/devices/system/cpu/cpufreq/policy6/sugov_ext/down_rate_limit_us"
+      ],
       "Values": [
-        "5000",
-        "20000",
         "60000",
+        "20000",
+        "5000",
         "0"
       ],
-      "DefaultIndex": 0,
+      "DefaultIndex": 2,
       "ResetOnInit": true
     },
     {
       "Name": "TopAppUclampMin",
-      "Path": "/dev/cpuctl/top-app/cpu.uclamp.min",
-      "Values": [
-        "0",
-        "25",
-        "40",
-        "50",
-        "75",
-        "100"
+      "Paths": [
+        "/dev/cpuctl/top-app/cpu.uclamp.min"
       ],
-      "DefaultIndex": 0,
+      "Values": [
+        "100",
+        "75",
+        "50",
+        "40",
+        "25",
+        "0"
+      ],
+      "DefaultIndex": 5,
       "ResetOnInit": true
     },
     {
       "Name": "ForegroundUclampMin",
-      "Path": "/dev/cpuctl/foreground/cpu.uclamp.min",
-      "Values": [
-        "0",
-        "25",
-        "50",
-        "75",
-        "100"
+      "Paths": [
+        "/dev/cpuctl/foreground/cpu.uclamp.min"
       ],
-      "DefaultIndex": 0,
+      "Values": [
+        "100",
+        "75",
+        "50",
+        "25",
+        "0"
+      ],
+      "DefaultIndex": 4,
       "ResetOnInit": true
     },
     {
       "Name": "TopAppLatencySensitive",
-      "Path": "/dev/cpuctl/top-app/cpu.uclamp.latency_sensitive",
+      "Paths": [
+        "/dev/cpuctl/top-app/cpu.uclamp.latency_sensitive"
+      ],
       "Values": [
         "0",
         "1"
@@ -133,7 +155,9 @@
     },
     {
       "Name": "ForegroundLatencySensitive",
-      "Path": "/dev/cpuctl/foreground/cpu.uclamp.latency_sensitive",
+      "Paths": [
+        "/dev/cpuctl/foreground/cpu.uclamp.latency_sensitive"
+      ],
       "Values": [
         "0",
         "1"
@@ -143,29 +167,41 @@
     },
     {
       "Name": "PowerHALMainState",
-      "Path": "vendor.powerhal.state",
+      "Paths": [
+        "vendor.powerhal.state"
+      ],
       "Values": [
         "SUSTAINED_PERFORMANCE",
         ""
       ],
+      "DefaultIndex": 1,
+      "ResetOnInit": false,
       "Type": "Property"
     },
     {
       "Name": "PowerHALAudioState",
-      "Path": "vendor.powerhal.audio",
+      "Paths": [
+        "vendor.powerhal.audio"
+      ],
       "Values": [
         "AUDIO_STREAMING_LOW_LATENCY",
         ""
       ],
+      "DefaultIndex": 1,
+      "ResetOnInit": false,
       "Type": "Property"
     },
     {
       "Name": "PowerHALRenderingState",
-      "Path": "vendor.powerhal.rendering",
+      "Paths": [
+        "vendor.powerhal.rendering"
+      ],
       "Values": [
         "EXPENSIVE_RENDERING",
         ""
       ],
+      "DefaultIndex": 1,
+      "ResetOnInit": false,
       "Type": "Property"
     }
   ],
