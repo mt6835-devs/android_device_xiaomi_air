@@ -4,7 +4,6 @@
 #
 
 DEVICE_PATH := device/xiaomi/air
-KERNEL_PATH := device/xiaomi/air-kernel
 
 # Enable 64-bit for non-zygote.
 ZYGOTE_FORCE_64 := true
@@ -15,6 +14,7 @@ IGNORE_PREFER32_ON_DEVICE := true
 # A/B
 AB_OTA_PARTITIONS := \
     boot \
+    dtbo \
     init_boot \
     odm \
     odm_dlkm \
@@ -48,6 +48,7 @@ BOARD_KERNEL_IMAGE_NAME := Image.gz
 BOARD_RAMDISK_USE_LZ4 := true
 BOARD_MOVE_GSI_AVB_KEYS_TO_VENDOR_BOOT := true
 BOARD_INCLUDE_DTB_IN_BOOTIMG := true
+BOARD_KERNEL_SEPARATED_DTBO := true
 
 BOARD_KERNEL_CMDLINE += bootopt=64S3,32N2,64N2
 BOARD_KERNEL_CMDLINE += androidboot.init_fatal_reboot_target=recovery
@@ -70,31 +71,58 @@ BOARD_MKBOOTIMG_ARGS += --header_version $(BOARD_BOOT_HEADER_VERSION)
 BOARD_MKBOOTIMG_INIT_ARGS += --header_version $(BOARD_INIT_BOOT_HEADER_VERSION)
 
 # Kernel
-TARGET_PREBUILT_KERNEL := $(KERNEL_PATH)/Image.gz
-PRODUCT_COPY_FILES += \
-    $(TARGET_PREBUILT_KERNEL):kernel
+TARGET_KERNEL_SOURCE := kernel/xiaomi/mt6835
+TARGET_KERNEL_CONFIG := \
+    gki_defconfig \
+    vendor/mt6835_GKI.config \
+    vendor/air_GKI.config
 
-# Kill lineage kernel build task while preserving kernel
-TARGET_NO_KERNEL_OVERRIDE := true
-
-# Workaround to make lineage's soong generator work
-TARGET_KERNEL_SOURCE := device/xiaomi/air-kernel/kernel-headers
+TARGET_KERNEL_NO_GCC := true
+TARGET_KERNEL_ADDITIONAL_FLAGS := \
+    BT_PLATFORM=connac1x \
+    CFG_FM_PLAT=mt6631_6635 \
+    CFG_BUILD_CONNAC2=false \
+    CONFIG_MTK_COMBO_WIFI_HIF=axi \
+    CONNAC_VER=1_0 \
+    MTK_ANDROID_EMI=y \
+    MTK_ANDROID_WMT=y \
+    MTK_COMBO_CHIP=SOC2_1X1 \
+    MTK_GPU_PLATFORM=mt6835 \
+    MTK_WLAN_SERVICE=yes \
+    WIFI_IP_SET=1 \
+    WLAN_CHIP_ID=6835
 
 # Board Info
 TARGET_BOARD_INFO_FILE := $(DEVICE_PATH)/board-info.txt
 
 # DTB/DTBO
-BOARD_PREBUILT_DTBIMAGE_DIR := $(KERNEL_PATH)/dtb
-BOARD_PREBUILT_DTBOIMAGE := $(KERNEL_PATH)/dtbo.img
-BOARD_MKBOOTIMG_ARGS += --dtb $(BOARD_PREBUILT_DTBIMAGE_DIR)/mt6835.dtb
+TARGET_KERNEL_DTB := mediatek/mt6835.dtb mediatek/air.dtbo
+TARGET_DTB_LIST_WILDCARD := mediatek/mt6835
+BOARD_DTBO_CFG := $(DEVICE_PATH)/configs/dtboimg.cfg
 
 # Kernel modules
-BOARD_VENDOR_KERNEL_MODULES := $(wildcard $(KERNEL_PATH)/vendor/*.ko)
-BOARD_VENDOR_KERNEL_MODULES_LOAD := $(strip $(shell cat $(KERNEL_PATH)/modules.load.vendor))
-BOARD_VENDOR_RAMDISK_KERNEL_MODULES := $(wildcard $(KERNEL_PATH)/vendor_ramdisk/*.ko)
-BOARD_VENDOR_RAMDISK_KERNEL_MODULES_LOAD := $(strip $(shell cat $(KERNEL_PATH)/modules.load.vendor_ramdisk))
-BOARD_VENDOR_RAMDISK_RECOVERY_KERNEL_MODULES_LOAD := $(strip $(shell cat $(KERNEL_PATH)/modules.load.recovery))
-BOOT_KERNEL_MODULES := $(BOARD_VENDOR_RAMDISK_RECOVERY_KERNEL_MODULES_LOAD) $(BOARD_VENDOR_RAMDISK_KERNEL_MODULES_LOAD)
+first_stage_modules := $(strip $(shell cat $(DEVICE_PATH)/modules/modules.list.first_stage))
+second_stage_modules := $(strip $(shell cat $(DEVICE_PATH)/modules/modules.list.second_stage))
+vendor_dlkm_modules := $(strip $(shell cat $(DEVICE_PATH)/modules/modules.list.vendor_dlkm))
+
+BOARD_VENDOR_RAMDISK_KERNEL_MODULES_LOAD := $(first_stage_modules)
+BOARD_VENDOR_RAMDISK_RECOVERY_KERNEL_MODULES_LOAD := $(second_stage_modules)
+BOARD_VENDOR_KERNEL_MODULES_LOAD := $(vendor_dlkm_modules)
+BOOT_KERNEL_MODULES := $(first_stage_modules) $(second_stage_modules)
+
+TARGET_KERNEL_EXT_MODULE_ROOT := kernel/xiaomi/mt6835-modules
+TARGET_KERNEL_EXT_MODULES := \
+    vendor/mediatek/connectivity/common \
+    vendor/mediatek/connectivity/connfem \
+    vendor/mediatek/connectivity/bt/mt66xx/wmt \
+    vendor/mediatek/connectivity/fmradio \
+    vendor/mediatek/connectivity/gps/gps_pwr \
+    vendor/mediatek/connectivity/gps/gps_stp \
+    vendor/mediatek/connectivity/wlan/adaptor \
+    vendor/mediatek/connectivity/wlan/core/gen4m \
+    vendor/mediatek/fpsgo_cus \
+    vendor/mediatek/gpu \
+    vendor/mediatek/met_drv_v3
 
 # Bootloader
 TARGET_BOOTLOADER_BOARD_NAME := air
