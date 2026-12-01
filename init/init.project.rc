@@ -83,15 +83,6 @@ on property:sys.boot_completed=1
     write /sys/kernel/tracing/instances/mmstat/tracing_on 1
     write /proc/sys/vm/swappiness 150
 
-on init
-    insmod /vendor/lib/modules/millet_core.ko
-    insmod /vendor/lib/modules/binder_gki.ko
-    insmod /vendor/lib/modules/millet_binder.ko
-    insmod /vendor/lib/modules/millet_hs.ko
-    insmod /vendor/lib/modules/millet_pkg.ko
-    insmod /vendor/lib/modules/millet_sig.ko
-    insmod /vendor/lib/modules/millet_oem_cgroup.ko
-
 # for CID
 on property:vendor.audio.usb_cctoggle=1
     write /sys/class/power_supply/battery/audio_on 1
