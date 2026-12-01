@@ -356,6 +356,7 @@ PRODUCT_COPY_FILES += \
 
 # Inherit the proprietary files
 $(call inherit-product, vendor/xiaomi/air/air-vendor.mk)
+$(call inherit-product, device/xiaomi/air-micam/device.mk)
 
 # Dolby Atmos
 $(call inherit-product, hardware/dolby/dolby.mk)
