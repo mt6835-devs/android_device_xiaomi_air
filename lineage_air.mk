@@ -34,3 +34,9 @@ PRODUCT_BUILD_PROP_OVERRIDES += \
     DeviceProduct=air_global \
     SystemDevice=air \
     SystemName=air_global
+
+# Mistos
+WITH_GMS := true
+TARGET_USES_PICO_GAPPS := true
+TARGET_ENABLE_BLUR := true
+MISTOS_MAINTAINER := Y4shXD

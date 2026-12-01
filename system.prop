@@ -1,0 +1,9 @@
+# Mistos
+ro.mist.display=720 x 1600, 90 hz
+ro.mist.battery=5000mah
+ro.mist.soc=Dimensity 6100+
+ro.mist.camera=50MP + 2MP
+ro.mist.front=5MP
+ro.mist.platform=MT6835
+ro.mist.screen=6.74' IPS LCD
+ro.mist.device.name=REDMI 13C 5G
