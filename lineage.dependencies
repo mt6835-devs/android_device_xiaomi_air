@@ -1,0 +1,50 @@
+[
+  {
+    "remote": "github",
+    "repository": "mt6835-devs/android_device_xiaomi_air-kernel",
+    "target_path": "device/xiaomi/air-kernel",
+    "branch": "lineage-24.0"
+  },
+  {
+    "remote": "github",
+    "repository": "mt6835-devs/android_vendor_xiaomi_air",
+    "target_path": "vendor/xiaomi/air",
+    "branch": "lineage-24.0"
+  },
+  {
+    "remote": "github",
+    "repository": "mt6835-devs/android_device_xiaomi_air-micam",
+    "target_path": "device/xiaomi/air-micam",
+    "branch": "lineage-24.0"
+  },
+  {
+    "remote": "github",
+    "repository": "mt6835-devs/android_vendor_xiaomi_air-micam",
+    "target_path": "vendor/xiaomi/air-micam",
+    "branch": "lineage-24.0"
+  },
+  {
+    "remote": "github",
+    "repository": "LineageOS/android_hardware_xiaomi",
+    "target_path": "hardware/xiaomi",
+    "branch": "lineage-24.0"
+  },
+  {
+    "remote": "github",
+    "repository": "mt6835-devs/android_hardware_mediatek",
+    "target_path": "hardware/mediatek",
+    "branch": "lineage-24.0"
+  },
+  {
+    "remote": "github",
+    "repository": "LineageOS/android_device_mediatek_sepolicy_vndr",
+    "target_path": "device/mediatek/sepolicy_vndr",
+    "branch": "lineage-24.0"
+  },
+  {
+    "remote": "github",
+    "repository": "mt6835-devs/android_vendor_mediatek_ims",
+    "target_path": "vendor/mediatek/ims",
+    "branch": "android-17-qpr0"
+  }
+]
