@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: The LineageOS Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <!-- Fallback OSE package when Google app (googlequicksearchbox) is absent on PICO GApps -->
+    <string name="fallback_search_package_name" translatable="false">com.google.android.apps.nexuslauncher</string>
+</resources>
