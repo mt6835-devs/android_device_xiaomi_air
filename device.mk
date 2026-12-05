@@ -389,3 +389,8 @@ PRODUCT_COPY_FILES += \
 # Inherit the proprietary files
 $(call inherit-product, vendor/xiaomi/air/air-vendor.mk)
 $(call inherit-product-if-exists, device/xiaomi/air-micam/device.mk)
+
+# WebView
+PRODUCT_PACKAGES += \
+    VanadiumWebView \
+    VanadiumConfig
