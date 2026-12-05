@@ -1,12 +1,6 @@
 [
   {
     "remote": "github",
-    "repository": "mt6835-devs/android_device_xiaomi_air-kernel",
-    "target_path": "device/xiaomi/air-kernel",
-    "branch": "lineage-24.0"
-  },
-  {
-    "remote": "github",
     "repository": "mt6835-devs/android_vendor_xiaomi_air",
     "target_path": "vendor/xiaomi/air",
     "branch": "lineage-24.0"
