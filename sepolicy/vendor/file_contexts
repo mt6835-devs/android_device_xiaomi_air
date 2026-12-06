@@ -48,6 +48,9 @@
 /dev/silead_fp                        u:object_r:silead_fpd_device:s0
 /dev/silead_stub                      u:object_r:silead_fpd_device:s0
 
+# Identity
+/(vendor|system/vendor)/bin/hw/android\.hardware\.identity-service\.mitee@4\.0                         u:object_r:hal_identity_default_exec:s0
+
 # Keymint
 /(vendor|system/vendor)/bin/hw/android.hardware.security.keymint@2.0-service.mitee                     u:object_r:hal_keymint_default_exec:s0
 
