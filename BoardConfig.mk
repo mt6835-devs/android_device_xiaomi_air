@@ -73,24 +73,11 @@ BOARD_MKBOOTIMG_INIT_ARGS += --header_version $(BOARD_INIT_BOOT_HEADER_VERSION)
 # Kernel
 TARGET_KERNEL_SOURCE := kernel/xiaomi/mt6835
 TARGET_KERNEL_CONFIG := \
-    gki_defconfig \
-    vendor/mt6835_GKI.config \
-    vendor/air_GKI.config
+    mtk_defconfig \
+    vendor/mt6835_618.config \
+    vendor/air_618.config
 
 TARGET_KERNEL_NO_GCC := true
-TARGET_KERNEL_ADDITIONAL_FLAGS := \
-    BT_PLATFORM=connac1x \
-    CFG_FM_PLAT=mt6631_6635 \
-    CFG_BUILD_CONNAC2=false \
-    CONFIG_MTK_COMBO_WIFI_HIF=axi \
-    CONNAC_VER=1_0 \
-    MTK_ANDROID_EMI=y \
-    MTK_ANDROID_WMT=y \
-    MTK_COMBO_CHIP=SOC2_1X1 \
-    MTK_GPU_PLATFORM=mt6835 \
-    MTK_WLAN_SERVICE=yes \
-    WIFI_IP_SET=1 \
-    WLAN_CHIP_ID=6835
 
 # Board Info
 TARGET_BOARD_INFO_FILE := $(DEVICE_PATH)/board-info.txt
@@ -100,29 +87,11 @@ TARGET_KERNEL_DTB := mediatek/mt6835.dtb mediatek/air.dtbo
 TARGET_DTB_LIST_WILDCARD := mediatek/mt6835
 BOARD_DTBO_CFG := $(DEVICE_PATH)/configs/dtboimg.cfg
 
-# Kernel modules
-first_stage_modules := $(strip $(shell cat $(DEVICE_PATH)/modules/modules.list.first_stage))
-second_stage_modules := $(strip $(shell cat $(DEVICE_PATH)/modules/modules.list.second_stage))
-vendor_dlkm_modules := $(strip $(shell cat $(DEVICE_PATH)/modules/modules.list.vendor_dlkm))
-
-BOARD_VENDOR_RAMDISK_KERNEL_MODULES_LOAD := $(first_stage_modules)
-BOARD_VENDOR_RAMDISK_RECOVERY_KERNEL_MODULES_LOAD := $(second_stage_modules)
-BOARD_VENDOR_KERNEL_MODULES_LOAD := $(vendor_dlkm_modules)
-BOOT_KERNEL_MODULES := $(first_stage_modules) $(second_stage_modules)
-
-TARGET_KERNEL_EXT_MODULE_ROOT := kernel/xiaomi/mt6835-modules
-TARGET_KERNEL_EXT_MODULES := \
-    vendor/mediatek/connectivity/common \
-    vendor/mediatek/connectivity/connfem \
-    vendor/mediatek/connectivity/bt/mt66xx/wmt \
-    vendor/mediatek/connectivity/fmradio \
-    vendor/mediatek/connectivity/gps/gps_pwr \
-    vendor/mediatek/connectivity/gps/gps_stp \
-    vendor/mediatek/connectivity/wlan/adaptor \
-    vendor/mediatek/connectivity/wlan/core/gen4m \
-    vendor/mediatek/fpsgo_cus \
-    vendor/mediatek/gpu \
-    vendor/mediatek/met_drv_v3
+# Kernel modules (all drivers are built-in on 6.18)
+BOARD_VENDOR_RAMDISK_KERNEL_MODULES_LOAD :=
+BOARD_VENDOR_RAMDISK_RECOVERY_KERNEL_MODULES_LOAD :=
+BOARD_VENDOR_KERNEL_MODULES_LOAD :=
+BOOT_KERNEL_MODULES :=
 
 # Bootloader
 TARGET_BOOTLOADER_BOARD_NAME := air
