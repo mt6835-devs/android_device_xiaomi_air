@@ -985,6 +985,7 @@ vendor/lib64/libpqxmlparser.so
 vendor/lib64/librgbwlightsensor.so
 vendor/lib64/libscltm.so
 vendor/lib64/libudf.so
+system/lib64/libunwindstack.so:vendor/lib64/libunwindstack-stock.so;FIX_SONAME
 vendor/lib64/vendor.mediatek.hardware.pq@2.0.so
 vendor/lib64/vendor.mediatek.hardware.pq@2.1.so
 vendor/lib64/vendor.mediatek.hardware.pq@2.10.so
