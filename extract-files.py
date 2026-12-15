@@ -56,7 +56,8 @@ blob_fixups: blob_fixups_user_type = {
     'system_ext/lib64/libimsma.so': blob_fixup()
         .replace_needed('libsink.so', 'libsink-mtk.so'),
     'system_ext/lib64/libsink-mtk.so': blob_fixup()
-        .add_needed('libaudioclient_shim.so'),
+        .add_needed('libaudioclient_shim.so')
+        .add_needed('libstagefright_surface_utils.so'),
     'system_ext/lib64/libsource.so': blob_fixup()
         .binary_regex_replace(
             re.escape(b'\xb3F\x04\xb9\x08\x00@\xf9\x08-@\xf9\x00\x01?\xd6'),
