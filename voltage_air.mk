@@ -10,10 +10,10 @@ $(call inherit-product, $(SRC_TARGET_DIR)/product/full_base_telephony.mk)
 # Inherit from device makefile.
 $(call inherit-product, device/xiaomi/air/device.mk)
 
-# Inherit some common LineageOS stuff.
-$(call inherit-product, vendor/lineage/config/common_full_phone.mk)
+# Inherit some common VoltageOS stuff.
+$(call inherit-product, vendor/voltage/config/common_full_phone.mk)
 
-PRODUCT_NAME := lineage_air
+PRODUCT_NAME := voltage_air
 PRODUCT_DEVICE := air
 PRODUCT_MANUFACTURER := Xiaomi
 PRODUCT_BRAND := Redmi
@@ -34,3 +34,9 @@ PRODUCT_BUILD_PROP_OVERRIDES += \
     DeviceProduct=air_global \
     SystemDevice=air \
     SystemName=air_global
+
+# VoltageOS
+WITH_GMS := true
+WITH_GAPPS := true
+TARGET_ENABLE_BLUR := true
+VOLTAGE_MAINTAINER := Y4shXD
