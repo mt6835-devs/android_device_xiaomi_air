@@ -10,6 +10,11 @@ $(call inherit-product, $(SRC_TARGET_DIR)/product/full_base_telephony.mk)
 # Inherit from device makefile.
 $(call inherit-product, device/xiaomi/air/device.mk)
 
+WITH_GMS ?= false
+ifeq ($(WITH_GMS),true)
+TARGET_USES_PICO_GAPPS ?= true
+endif
+
 # Inherit some common LineageOS stuff.
 $(call inherit-product, vendor/lineage/config/common_full_phone.mk)
 
@@ -35,8 +40,6 @@ PRODUCT_BUILD_PROP_OVERRIDES += \
     SystemDevice=air \
     SystemName=air_global
 
-WITH_GMS=true
-TARGET_USES_PICO_GAPPS=true
 EVO_BUILD_TYPE=Unofficial
 BUILD_BCR=false
 TARGET_HAS_UDFPS=false
