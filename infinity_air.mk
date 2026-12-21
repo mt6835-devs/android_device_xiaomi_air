@@ -11,6 +11,7 @@ $(call inherit-product, $(SRC_TARGET_DIR)/product/full_base_telephony.mk)
 $(call inherit-product, device/xiaomi/air/device.mk)
 
 # Inherit some common Infinity X stuff.
+TARGET_SUPPORTS_BLUR := true
 $(call inherit-product, vendor/infinity/config/common_full_phone.mk)
 
 PRODUCT_NAME := infinity_air
@@ -37,6 +38,5 @@ PRODUCT_BUILD_PROP_OVERRIDES += \
 
 # Infinity
 WITH_GAPPS := true
-TARGET_SUPPORTS_BLUR := true
 INFINITY_MAINTAINER := Suchit
 INFINITY_BUILD_TYPE := OFFICIAL

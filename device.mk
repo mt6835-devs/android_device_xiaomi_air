@@ -204,6 +204,8 @@ PRODUCT_COPY_FILES += \
 # Overlays
 PRODUCT_PACKAGES += \
     FrameworksResOverlayAir \
+    FrameworksResSystemExtOverlayAir \
+    LineageSettingsOverlayAir \
     SettingsResOverlayAir \
     SystemUIOverlayAir \
     TetheringConfigOverlayAir \
