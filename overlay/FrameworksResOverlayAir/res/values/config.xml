@@ -382,6 +382,12 @@
     <!-- Whether device supports double tap to wake -->
     <bool name="config_supportDoubleTapWake">true</bool>
 
+    <!-- Keep always-on display disabled until the user enables it. -->
+    <bool name="config_dozeAlwaysOnEnabled">false</bool>
+
+    <!-- Wake the screen when the device is connected to or disconnected from power. -->
+    <bool name="config_unplugTurnsOnScreen">true</bool>
+
     <!-- Whether this device is supporting the camera toggle -->
     <bool name="config_supportsCamToggle">false</bool>
 
