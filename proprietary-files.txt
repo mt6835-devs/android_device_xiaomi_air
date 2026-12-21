@@ -80,6 +80,7 @@ vendor/etc/audio_param/RecordUI_AudioParam.xml
 vendor/etc/audio_param/RecordUI_ParamUnitDesc.xml
 vendor/etc/audio_param/RecordVolUI_AudioParam.xml
 vendor/etc/audio_param/RecordVolUI_ParamUnitDesc.xml
+vendor/etc/audio_param/RecordVol_AudioParam.xml
 vendor/etc/audio_param/RecordVol_ParamUnitDesc.xml
 vendor/etc/audio_param/Record_AudioParam.xml
 vendor/etc/audio_param/Record_ParamTreeView.xml
@@ -128,6 +129,7 @@ vendor/etc/audio_param/VoIPUI_AudioParam.xml
 vendor/etc/audio_param/VoIPUI_ParamUnitDesc.xml
 vendor/etc/audio_param/VoIPVolUI_AudioParam.xml
 vendor/etc/audio_param/VoIPVolUI_ParamUnitDesc.xml
+vendor/etc/audio_param/VoIPVol_AudioParam.xml
 vendor/etc/audio_param/VoIPVol_ParamUnitDesc.xml
 vendor/etc/audio_param/VoIP_AudioParam.xml
 vendor/etc/audio_param/VoIP_ParamTreeView.xml
