@@ -82,6 +82,8 @@ on property:sys.boot_completed=1
     write /sys/kernel/tracing/instances/mmstat/events/mmstat/enable 1
     write /sys/kernel/tracing/instances/mmstat/tracing_on 1
     write /proc/sys/vm/swappiness 150
+    exec_background u:r:shell:s0 shell shell -- /system/bin/sh -c "settings get global device_name | grep -Fxq -e null -e '${ro.product.odm.model}' && settings put global device_name '${ro.product.marketname}'"
+
 
 # for CID
 on property:vendor.audio.usb_cctoggle=1
