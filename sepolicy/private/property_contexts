@@ -1,4 +1,6 @@
 # Xiaomi/MIUI Properties
 ro.product.marketname                    u:object_r:vendor_mi_prop:s0
+ro.product.odm.marketname                u:object_r:vendor_mi_prop:s0
+ro.product.odm.cert                      u:object_r:vendor_mi_prop:s0
 ro.mi.os.version.code                    u:object_r:vendor_mi_prop:s0
 ro.product.mod_device                    u:object_r:vendor_mi_prop:s0

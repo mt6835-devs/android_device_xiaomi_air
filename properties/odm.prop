@@ -1,0 +1,11 @@
+# Default identity/attestation (overridden per-SKU below)
+bluetooth.device.default_name=Redmi 13C 5G
+ro.product.brand_for_attestation=Redmi
+ro.product.device_for_attestation=air
+ro.product.manufacturer_for_attestation=Xiaomi
+ro.product.model_for_attestation=23124RN87G
+ro.product.name_for_attestation=air_global
+
+# Load the product identity for the detected SKU.
+ro.product.property_source_order=odm,product,vendor,system_ext,system
+import /odm/etc/${ro.boot.product.hardware.sku}_build.prop
