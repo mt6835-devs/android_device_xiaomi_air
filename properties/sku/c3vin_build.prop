@@ -1,0 +1,17 @@
+# begin sku build properties
+bluetooth.device.default_name=Redmi 13C 5G
+ro.odm.build.fingerprint=Redmi/air_in/air:15/AP3A.240905.015.A2/OS2.0.208.0.VGQINXM:user/release-keys
+ro.product.odm.brand=Redmi
+ro.product.odm.device=air
+ro.product.odm.manufacturer=Xiaomi
+ro.product.odm.model=23124RN87I
+ro.product.odm.name=air_in
+ro.product.marketname=Redmi 13C 5G
+ro.product.odm.marketname=Redmi 13C 5G
+ro.product.odm.cert=23124RN87I
+ro.product.model_for_attestation=23124RN87I
+ro.product.brand_for_attestation=Redmi
+ro.product.name_for_attestation=air_in
+ro.product.manufacturer_for_attestation=Xiaomi
+ro.product.device_for_attestation=air
+# end sku build properties
