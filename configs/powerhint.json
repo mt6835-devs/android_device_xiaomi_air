@@ -147,8 +147,8 @@
         "/dev/cpuctl/top-app/cpu.uclamp.latency_sensitive"
       ],
       "Values": [
-        "0",
-        "1"
+        "1",
+        "0"
       ],
       "DefaultIndex": 0,
       "ResetOnInit": true
@@ -159,10 +159,10 @@
         "/dev/cpuctl/foreground/cpu.uclamp.latency_sensitive"
       ],
       "Values": [
-        "0",
-        "1"
+        "1",
+        "0"
       ],
-      "DefaultIndex": 0,
+      "DefaultIndex": 1,
       "ResetOnInit": true
     },
     {
@@ -228,25 +228,25 @@
       "PowerHint": "INTERACTION",
       "Node": "CPULittleClusterMinFreq",
       "Duration": 0,
-      "Value": "1500000"
+      "Value": "1200000"
     },
     {
       "PowerHint": "INTERACTION",
       "Node": "CPUBigClusterMinFreq",
       "Duration": 0,
-      "Value": "1200000"
+      "Value": "1000000"
     },
     {
       "PowerHint": "INTERACTION",
       "Node": "TopAppUclampMin",
       "Duration": 0,
-      "Value": "100"
+      "Value": "40"
     },
     {
       "PowerHint": "INTERACTION",
       "Node": "ForegroundUclampMin",
       "Duration": 0,
-      "Value": "100"
+      "Value": "25"
     },
     {
       "PowerHint": "INTERACTION",
@@ -287,61 +287,61 @@
     {
       "PowerHint": "LAUNCH",
       "Node": "CPUBigClusterMinFreq",
-      "Duration": 3000,
+      "Duration": 2000,
       "Value": "1400000"
     },
     {
       "PowerHint": "LAUNCH",
       "Node": "CPULittleClusterMinFreq",
-      "Duration": 3000,
+      "Duration": 2000,
       "Value": "1500000"
     },
     {
       "PowerHint": "LAUNCH",
       "Node": "TopAppUclampMin",
-      "Duration": 3000,
-      "Value": "100"
+      "Duration": 2000,
+      "Value": "75"
     },
     {
       "PowerHint": "LAUNCH",
       "Node": "ForegroundUclampMin",
-      "Duration": 3000,
-      "Value": "100"
+      "Duration": 2000,
+      "Value": "50"
     },
     {
       "PowerHint": "LAUNCH",
       "Node": "TopAppLatencySensitive",
-      "Duration": 3000,
+      "Duration": 2000,
       "Value": "1"
     },
     {
       "PowerHint": "LAUNCH",
       "Node": "ForegroundLatencySensitive",
-      "Duration": 3000,
+      "Duration": 2000,
       "Value": "1"
     },
     {
       "PowerHint": "LAUNCH",
       "Node": "Policy0UpRate",
-      "Duration": 3000,
+      "Duration": 2000,
       "Value": "0"
     },
     {
       "PowerHint": "LAUNCH",
       "Node": "Policy6UpRate",
-      "Duration": 3000,
+      "Duration": 2000,
       "Value": "0"
     },
     {
       "PowerHint": "LAUNCH",
       "Node": "Policy0DownRate",
-      "Duration": 3000,
+      "Duration": 2000,
       "Value": "60000"
     },
     {
       "PowerHint": "LAUNCH",
       "Node": "Policy6DownRate",
-      "Duration": 3000,
+      "Duration": 2000,
       "Value": "60000"
     },
     {
