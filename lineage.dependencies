@@ -52,5 +52,11 @@
     "repository" : "mt6835-devs/android_vendor_xiaomi_air-micam",
     "target_path": "vendor/xiaomi/air-micam",
     "branch"     : "lineage-23.2"
+  },
+  {
+    "remote"     : "github",
+    "repository" : "mt6835-devs/android_hardware_dolby",
+    "target_path": "hardware/dolby",
+    "branch"     : "android-17-qpr0"
   }
 ]
